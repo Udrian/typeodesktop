@@ -37,6 +37,8 @@ namespace TypeODesktopTest
         public void MousePosition_ReturnsCurrentPosition()
         {
             var mouse = Start();
+            Assert.NotNull(mouse);
+            Assert.IsType<FakeMouseHardware>(mouse.GetHardware());
             mouse.GetHardware().CurrentMousePosition = new Vec2(10, 20);
 
             Assert.Equal(new Vec2(10, 20), mouse.MousePosition);

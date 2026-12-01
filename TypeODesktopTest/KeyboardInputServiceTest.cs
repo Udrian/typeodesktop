@@ -38,6 +38,8 @@ namespace TypeODesktopTest
         {
             var keyboard = Start();
 
+            Assert.NotNull(keyboard);
+            Assert.IsType<FakeKeyboardHardware>(keyboard.GetHardware());
             Assert.False(keyboard.IsDown(KeyboardKey.A));
             keyboard.GetHardware().Down.Add(KeyboardKey.A);
             Assert.True(keyboard.IsDown(KeyboardKey.A));
