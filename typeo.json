@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "externals": [],
   "dependencies": [
-    "Udrian@TypeOCore-3.0.1",
+    "Udrian@TypeOCore-2.0.0",
     "Udrian@TypeOTK-3.0.0",
     "coverlet.collector-10.1.0;nuget;test",
     "Microsoft.NET.Test.Sdk-18.11.0;nuget;test",
