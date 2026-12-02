@@ -4,7 +4,7 @@
   "externals": [],
   "dependencies": [
     "Udrian@TypeOCore-1.0.0",
-    "Udrian@TypeOTK-1.0.0",
+    "Udrian@TypeOTK-1.0.1",
     "coverlet.collector-10.1.0;nuget;test",
     "Microsoft.NET.Test.Sdk-18.11.0;nuget;test",
     "xunit-2.9.3;nuget;test",
