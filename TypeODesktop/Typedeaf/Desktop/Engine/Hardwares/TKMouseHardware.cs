@@ -66,7 +66,7 @@ namespace TypeOEngine.Typedeaf.Desktop
             {
                 TKGameWindow game = GameService.TKGames.FirstOrDefault();
                 
-                if(game != null && SnapshotState == null)
+                if (game != null && (Context.Game.RunSynchronously || SnapshotState == null))
                 {
                     SetState(game.MouseState.GetSnapshot());
                 }
