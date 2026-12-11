@@ -1,4 +1,5 @@
-﻿using OpenTK.Mathematics;
+using TypeOEngine.Typedeaf.Core.Attributes;
+using OpenTK.Mathematics;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using TypeOEngine.Typedeaf.Core.Common;
@@ -12,10 +13,12 @@ namespace TypeOEngine.Typedeaf.Desktop
     {
         internal class TKWindow : DesktopWindow
         {
+            [TypeOInject]
             private TKGameService TKGameService { get; set; }
 
             internal TKGameWindow TKGameWindow { get; set; }
 
+            [TypeOInject]
             private ILogger Logger { get; set; }
             
             private NativeWindowSettings Setting { get; set; }

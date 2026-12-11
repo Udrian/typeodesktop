@@ -1,10 +1,10 @@
-﻿using TypeOEngine.Typedeaf.Core;
+using TypeOEngine.Typedeaf.Core.Attributes;
+using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine;
 using TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;
 using TypeOEngine.Typedeaf.Core.Engine.Interfaces;
 using TypeOEngine.Typedeaf.Core.Engine.Services;
-using TypeOEngine.Typedeaf.Core.Interfaces;
 using TypeOEngine.Typedeaf.Desktop.Engine.Graphics;
 using TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces;
 using TypeOEngine.Typedeaf.TK.Engine.Graphics;
@@ -16,13 +16,16 @@ namespace TypeOEngine.Typedeaf.Desktop
         /// <summary>
         /// Services for creating Windows
         /// </summary>
-        public class WindowService : Service, IHasGame
+        public class WindowService : Service
         {
+            [TypeOInject]
             private ILogger Logger { get; set; }
             /// <summary>Gets or sets the window hardware used to create windows.</summary>
+            [TypeOInject]
             protected IWindowHardware WindowHardware { get; set; }
 
             /// <summary>Gets or sets the game this service belongs to.</summary>
+            [TypeOInject]
             public Game Game { get; set; }
 
             /// <inheritdoc/>

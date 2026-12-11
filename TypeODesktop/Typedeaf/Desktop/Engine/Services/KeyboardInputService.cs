@@ -1,4 +1,5 @@
-﻿using TypeOEngine.Typedeaf.Core.Engine.Services;
+using TypeOEngine.Typedeaf.Core.Attributes;
+using TypeOEngine.Typedeaf.Core.Engine.Services;
 using TypeOEngine.Typedeaf.Core.Engine.Services.Input;
 using TypeOEngine.Typedeaf.Desktop.Engine.Hardwares;
 using TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces;
@@ -15,6 +16,7 @@ namespace TypeOEngine.Typedeaf.Desktop
             /// <summary>
             /// The low level keyboard handling implementation
             /// </summary>
+            [TypeOInject]
             protected IKeyboardHardware KeyboardHardware { get; set; }
 
             /// <summary>

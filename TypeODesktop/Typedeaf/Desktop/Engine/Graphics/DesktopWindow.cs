@@ -1,4 +1,5 @@
-﻿using TypeOEngine.Typedeaf.Core.Common;
+using TypeOEngine.Typedeaf.Core.Attributes;
+using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine;
 using TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;
 using TypeOEngine.Typedeaf.Desktop.Engine.Services;
@@ -35,6 +36,7 @@ namespace TypeOEngine.Typedeaf.Desktop
             /// <summary>
             /// Gets or sets the service used to create canvases for this window.
             /// </summary>
+            [TypeOInject]
             protected WindowService WindowService { get; set; }
 
             /// <summary>

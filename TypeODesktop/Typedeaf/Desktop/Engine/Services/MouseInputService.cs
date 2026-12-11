@@ -1,4 +1,5 @@
-﻿using TypeOEngine.Typedeaf.Core.Common;
+using TypeOEngine.Typedeaf.Core.Attributes;
+using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine.Services;
 using TypeOEngine.Typedeaf.Core.Engine.Services.Input;
 using TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces;
@@ -11,6 +12,7 @@ namespace TypeOEngine.Typedeaf.Desktop
         public class MouseInputService : Service
         {
             /// <summary>Gets or sets the mouse hardware.</summary>
+            [TypeOInject]
             protected IMouseHardware MouseHardware { get; set; }
 
             /// <summary>Gets or sets the converter that maps input aliases to hardware buttons.</summary>

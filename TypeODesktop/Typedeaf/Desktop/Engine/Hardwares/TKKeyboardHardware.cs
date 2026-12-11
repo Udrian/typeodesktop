@@ -1,4 +1,5 @@
-﻿using OpenTK.Windowing.GraphicsLibraryFramework;
+using TypeOEngine.Typedeaf.Core.Attributes;
+using OpenTK.Windowing.GraphicsLibraryFramework;
 using TypeOEngine.Typedeaf.Core.Engine.Hardwares;
 using TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces;
 using TypeOEngine.Typedeaf.TK.Engine.Services;
@@ -9,6 +10,7 @@ namespace TypeOEngine.Typedeaf.Desktop
     {
         internal class TKKeyboardHardware : Hardware, IKeyboardHardware
         {
+            [TypeOInject]
             private TKGameService TKGameService { get; set; }
 
             protected override void Initialize()

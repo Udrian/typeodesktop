@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using OpenTK.Mathematics;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 using TypeOEngine.Typedeaf.Core;
@@ -20,6 +21,7 @@ namespace TypeODesktopTest
 
         public class ProbeGame : Game
         {
+            [TypeOInject]
             public ProbeMouseService Mouse { get; set; }
 
             protected override void Initialize() { base.Initialize(); }

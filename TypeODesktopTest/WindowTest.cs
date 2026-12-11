@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine;
@@ -17,6 +18,7 @@ namespace TypeODesktopTest
 
         public class TestGame : Game
         {
+            [TypeOInject]
             public TestWindowService WindowService { get; set; }
             protected override void Initialize() { base.Initialize(); }
             protected override void Cleanup() { }

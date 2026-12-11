@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeODesktopTest.Mock;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Engine;
@@ -16,6 +17,7 @@ namespace TypeODesktopTest
 
         public class ProbeGame : Game
         {
+            [TypeOInject]
             public ProbeKeyboardService Keyboard { get; set; }
 
             protected override void Initialize() { base.Initialize(); }

@@ -1,4 +1,5 @@
-﻿using OpenTK.Windowing.GraphicsLibraryFramework;
+using TypeOEngine.Typedeaf.Core.Attributes;
+using OpenTK.Windowing.GraphicsLibraryFramework;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine.Hardwares;
 using TypeOEngine.Typedeaf.Core.Interfaces;
@@ -12,6 +13,7 @@ namespace TypeOEngine.Typedeaf.Desktop
     {
         internal class TKMouseHardware : Hardware, IMouseHardware, IMainThreadUpdatable
         {
+            [TypeOInject]
             private TKGameService GameService { get; set; }
 
             private MouseState CurrentState { get; set; }
