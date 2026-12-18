@@ -1,0 +1,6 @@
+<Project>
+  <!-- TypeDDesktop uses TypeOTK, but not TypeDTK, which depends on TypeDDesktop. -->
+  <ItemGroup>
+    <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Name', 'TypeDTK'))" />
+  </ItemGroup>
+</Project>

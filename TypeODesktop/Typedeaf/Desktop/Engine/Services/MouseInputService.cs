@@ -2,15 +2,57 @@ using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine.Services;
 using TypeOEngine.Typedeaf.Core.Engine.Services.Input;
+using TypeOEngine.Typedeaf.Core.Engine.Events;
+using TypeOEngine.Typedeaf.Core.Interfaces;
 using TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces;
+using OpenTK.Windowing.GraphicsLibraryFramework;
 
 namespace TypeOEngine.Typedeaf.Desktop
 {
     namespace Engine.Services
     {
         /// <summary>Service that exposes mouse position, wheel and button state.</summary>
-        public class MouseInputService : Service
+        public class MouseInputService : Service, IUpdatable
         {
+            private static readonly MouseButton[] Buttons =
+            {
+                MouseButton.Button1, MouseButton.Button2, MouseButton.Button3, MouseButton.Button4,
+                MouseButton.Button5, MouseButton.Button6, MouseButton.Button7, MouseButton.Button8
+            };
+
+            /// <summary>Raised when a physical mouse button is pressed.</summary>
+            [TypeOEvent]
+            public EventSignal<MouseInputEvent> ButtonPressed { get; private set; }
+            /// <summary>Raised when a physical mouse button is released.</summary>
+            [TypeOEvent]
+            public EventSignal<MouseInputEvent> ButtonReleased { get; private set; }
+            /// <summary>Raised each frame while a physical mouse button is held.</summary>
+            [TypeOEvent]
+            public EventSignal<MouseInputEvent> ButtonHeld { get; private set; }
+
+            bool IUpdatable.Pause { get; set; }
+
+            void IUpdatable.Update(double dt)
+            {
+                foreach (var button in Buttons)
+                {
+                    if (MouseHardware.CurrentButtonDownEvent(button))
+                    {
+                        if (MouseHardware.OldButtonUpEvent(button))
+                            ButtonPressed.Emit(new MouseInputEvent(button));
+                        ButtonHeld.Emit(new MouseInputEvent(button));
+                    }
+                    else if (MouseHardware.CurrentButtonUpEvent(button) && MouseHardware.OldButtonDownEvent(button))
+                        ButtonReleased.Emit(new MouseInputEvent(button));
+                }
+            }
+
+            /// <summary>Checks whether a physical button matches a configured alias; unknown aliases do not match.</summary>
+            public bool MatchesKeyAlias(object alias, MouseButton button)
+            {
+                return KeyConverter.ContainsInput(alias) && Equals(KeyConverter.GetKey(alias), button);
+            }
+
             /// <summary>Gets or sets the mouse hardware.</summary>
             [TypeOInject]
             protected IMouseHardware MouseHardware { get; set; }
