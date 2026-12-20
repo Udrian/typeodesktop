@@ -1,3 +1,17 @@
 {
-  "releases": []
+  "releases": [
+    {
+      "version": "2.0.0",
+      "features": [
+        "Add authored keyboard and mouse input services with press, release, and hold events.",
+        "Add editor support for configuring named input aliases."
+      ],
+      "fixes": [
+        "Migrate desktop services and hardware access to TypeOInject."
+      ],
+      "breakingChanges": [
+        "Require TypeOCore 2.0.0 and TypeOTK 2.0.0; WindowService no longer implements the removed IHasGame interface."
+      ]
+    }
+  ]
 }
