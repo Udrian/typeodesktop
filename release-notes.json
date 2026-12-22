@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "2.1.0",
+      "features": [
+        "Allow keyboard and mouse event payloads to be configured in event graphs."
+      ],
+      "fixes": [],
+      "breakingChanges": []
+    },
+    {
       "version": "2.0.0",
       "features": [
         "Add authored keyboard and mouse input services with press, release, and hold events.",
