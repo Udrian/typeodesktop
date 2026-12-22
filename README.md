@@ -24,3 +24,14 @@ The list includes aliases configured on the project's game services. An unknown
 or removed alias matches nothing. Configure mappings on the game service, not
 on the graph's service child. The editor viewer runs a separate game and does
 not apply the game's alias mappings, so alias-filtered events do not match there.
+
+## Configurable event payloads
+
+`KeyboardInputEvent.Key` and `MouseInputEvent.Button` are editable
+`TypeOProperty` enum fields. Inputs using these payload types have a diamond
+connector in the Graph panel; open it to select the key or button, then Apply.
+An unrelated event can trigger the input with the configured payload.
+Each trigger creates a fresh payload, preserving the original sender and scope.
+Without saved values, keyboard payloads use `KeyboardKey.Unknown` and mouse
+payloads use `MouseButton.Left`. Existing constructors taking a physical key or
+button and the services' emitted event values are unchanged.

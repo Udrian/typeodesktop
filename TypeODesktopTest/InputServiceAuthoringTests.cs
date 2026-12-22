@@ -160,6 +160,11 @@ namespace TypeODesktopTest
                     new EventGraphNode { Key = "keyboard", SignalAliases = new() { [$"KeyPressed:{typeof(KeyboardInputEvent).FullName}"] = "Jump" } },
                     new EventGraphNode { Key = "mouse", SignalAliases = new() { [$"ButtonPressed:{typeof(MouseInputEvent).FullName}"] = "Fire" } }
                 });
+                owner.EventGraph.Inputs.AddRange(new[]
+                {
+                    new EventGraphPort { Name = "ConfiguredKey", EventType = typeof(KeyboardInputEvent).FullName },
+                    new EventGraphPort { Name = "ConfiguredMouse", EventType = typeof(MouseInputEvent).FullName }
+                });
                 owner.EventGraph.Connections.AddRange(new[]
                 {
                     new EventConnection { Source = "keyboard", Signal = "KeyPressed", EventType = typeof(KeyboardInputEvent).FullName, Handler = "OnKey" },
@@ -169,7 +174,17 @@ namespace TypeODesktopTest
                     new EventConnection { Source = "mouse", Signal = "ButtonPressed", EventType = typeof(MouseInputEvent).FullName, Handler = "OnButton" },
                     new EventConnection { Source = "mouse", Signal = "ButtonPressed", SourceAlias = "Alternate", EventType = typeof(MouseInputEvent).FullName, Handler = "OnAlternateButton" },
                     new EventConnection { Source = "mouse", Signal = "ButtonPressed", SourceAlias = "", EventType = typeof(MouseInputEvent).FullName, Handler = "OnEveryButton" },
-                    new EventConnection { Source = "mouse", Signal = "ButtonHeld", EventType = typeof(MouseInputEvent).FullName, Handler = "OnAnyButton" }
+                    new EventConnection { Source = "mouse", Signal = "ButtonHeld", EventType = typeof(MouseInputEvent).FullName, Handler = "OnAnyButton" },
+                    new EventConnection
+                    {
+                        Source = "mouse", Signal = "ButtonHeld", EventType = typeof(MouseInputEvent).FullName, Input = "ConfiguredKey",
+                        PayloadValues = new() { ["Key"] = JsonSerializer.SerializeToElement(KeyboardKey.B) }
+                    },
+                    new EventConnection
+                    {
+                        Source = "keyboard", Signal = "KeyHeld", EventType = typeof(KeyboardInputEvent).FullName, Input = "ConfiguredMouse",
+                        PayloadValues = new() { ["Button"] = JsonSerializer.SerializeToElement(MouseButton.Right) }
+                    }
                 });
                 return owner;
             }
@@ -183,6 +198,15 @@ namespace TypeODesktopTest
                     public partial class {{name}}
                     {
                         public int KeyMatches, AlternateKeys, EveryKey, AnyKeys, ButtonMatches, AlternateButtons, EveryButton, AnyButtons;
+                        public int ConfiguredKeys, ConfiguredButtons;
+                        partial void Handle_ConfiguredKey(global::TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputEvent e)
+                        {
+                            if (e.Key == global::TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.B) ConfiguredKeys++;
+                        }
+                        partial void Handle_ConfiguredMouse(global::TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputEvent e)
+                        {
+                            if (e.Button == global::OpenTK.Windowing.GraphicsLibraryFramework.MouseButton.Right) ConfiguredButtons++;
+                        }
                         partial void OnKey(global::TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputEvent e) { KeyMatches++; }
                         partial void OnAlternateKey(global::TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputEvent e) { AlternateKeys++; }
                         partial void OnEveryKey(global::TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputEvent e) { EveryKey++; }
@@ -225,6 +249,8 @@ namespace TypeODesktopTest
                 Assert.Equal(1, type.GetField("AlternateButtons").GetValue(instance));
                 Assert.Equal(2, type.GetField("EveryButton").GetValue(instance));
                 Assert.Equal(2, type.GetField("AnyButtons").GetValue(instance));
+                Assert.Equal(2, type.GetField("ConfiguredKeys").GetValue(instance));
+                Assert.Equal(2, type.GetField("ConfiguredButtons").GetValue(instance));
             }
         }
 
