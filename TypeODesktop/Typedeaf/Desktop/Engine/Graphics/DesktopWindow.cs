@@ -27,7 +27,7 @@ namespace TypeOEngine.Typedeaf.Desktop
             public abstract bool Borderless { get; set; }
             /// <inheritdoc/>
             public abstract string Title { get; set; }
-            /// <inheritdoc/>
+            /// <summary>Gets or sets the drawable client area size, excluding window decorations.</summary>
             public abstract Vec2i Size { get; set; }
             /// <inheritdoc/>
             public ICanvas Canvas { get; set; }

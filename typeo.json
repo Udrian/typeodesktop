@@ -1,10 +1,10 @@
 {
   "name": "TypeODesktop",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "externals": [],
   "dependencies": [
     "Udrian@TypeOCore-2.1.0",
-    "Udrian@TypeOTK-3.0.0",
+    "Udrian@TypeOTK-3.1.0",
     "Udrian@TypeD-2.0.0;dev",
     "Avalonia-12.1.4;nuget;dev",
     "Avalonia.Headless-12.1.4;nuget;test",

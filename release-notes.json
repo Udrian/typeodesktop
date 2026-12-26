@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "3.0.0",
+      "features": [],
+      "fixes": [
+        "Keep full-window canvases synchronized with the client area and framebuffer when the window is resized."
+      ],
+      "breakingChanges": [
+        "DesktopWindow.Size now gets and sets the client area size, excluding window decorations.",
+        "Require TypeOTK 3.1.0."
+      ]
+    },
+    {
       "version": "2.1.0",
       "features": [
         "Allow keyboard and mouse event payloads to be configured in event graphs."

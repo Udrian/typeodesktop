@@ -65,8 +65,8 @@ namespace TypeOEngine.Typedeaf.Desktop
             }
             public override Vec2i Size
             {
-                get => new Vec2i(TKGameWindow.Size.X, TKGameWindow.Size.Y);
-                set => TKGameWindow.Size = new Vector2i(value.X, value.Y);
+                get => new Vec2i(TKGameWindow.ClientSize.X, TKGameWindow.ClientSize.Y);
+                set => TKGameWindow.ClientSize = new Vector2i(value.X, value.Y);
             }
             public override bool Fullscreen
             {

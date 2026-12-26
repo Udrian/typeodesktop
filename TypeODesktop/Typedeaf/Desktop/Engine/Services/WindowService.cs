@@ -50,7 +50,7 @@ namespace TypeOEngine.Typedeaf.Desktop
             /// </summary>
             /// <param name="title">Text to show on Title bar</param>
             /// <param name="position">Desktop position to show the window in</param>
-            /// <param name="size">Window size</param>
+            /// <param name="size">Window client area size, excluding decorations.</param>
             /// <param name="fullscreen">True to start window in fullscreen mode</param>
             /// <param name="borderless">True to have no border on the window</param>
             /// <returns>Newly created Window</returns>
@@ -65,31 +65,35 @@ namespace TypeOEngine.Typedeaf.Desktop
             }
 
             /// <summary>
-            /// Creates a new Canvas tied to a window that covers the entire screen
+            /// Creates a canvas that follows the window's client area when it is resized.
             /// </summary>
             /// <param name="window">Window to attach Canvas to</param>
             /// <returns>The newly created Canvas</returns>
             public ICanvas CreateCanvas(IWindow window)
             {
-                var canvas = new TKCanvas(window, new Rectangle(new Vec2(), window.Size), (window as TKWindow)?.TKGameWindow);
+                return CreateCanvas(window, new Rectangle(new Vec2(), window.Size), true);
+            }
+
+            private ICanvas CreateCanvas(IWindow window, Rectangle viewport, bool followWindow)
+            {
+                var canvas = new TKCanvas(window, viewport, (window as TKWindow)?.TKGameWindow)
+                {
+                    FollowWindowSize = followWindow && window is TKWindow
+                };
                 Logger?.Log($"Creating Canvas of type '{canvas.GetType().FullName}'");
                 Context.InitializeObject(canvas);
-
                 return canvas;
             }
 
             /// <summary>
-            /// Creates a new Canvas tied to a window that covers the size of the viewport
+            /// Creates a canvas with an explicit viewport that does not follow window resizes.
             /// </summary>
             /// <param name="window">Window to attach Canvas to</param>
             /// <param name="viewport">Canvas viewport</param>
             /// <returns>The newly created Canvas</returns>
             public ICanvas CreateCanvas(IWindow window, Rectangle viewport)
             {
-                var canvas = CreateCanvas(window);
-                canvas.Viewport = viewport;
-
-                return canvas;
+                return CreateCanvas(window, viewport, false);
             }
         }
     }
